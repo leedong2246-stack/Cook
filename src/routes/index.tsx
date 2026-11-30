@@ -63,6 +63,7 @@ function Index() {
   const [error, setError] = useState<string | null>(null);
   const { regulars, addRegular, removeRegular, hasRegular } = useRegulars();
   const [categories, setCategories] = useState<string[]>(["전체"]);
+  const [servings, setServings] = useState<"1인분" | "2인분" | "3~4인분">("1인분");
 
   const toggleCategory = (c: string) => {
     setCategories((prev) => {
@@ -77,7 +78,7 @@ function Index() {
     setError(null);
     setRecipes([]);
     try {
-      const res = await recommend({ data: { ingredients: items, categories, urgentIngredients: urgent } });
+      const res = await recommend({ data: { ingredients: items, categories, urgentIngredients: urgent, servings } });
       if (res.error) setError(res.error);
       setRecipes(prioritizeUrgent(res.recipes, urgent));
     } catch {
@@ -285,6 +286,26 @@ function Index() {
                   }`}
                 >
                   {c}
+                </button>
+              );
+            })}
+          </div>
+          <h3 className="mb-3 mt-6 text-base font-semibold text-card-foreground">몇 인분 만들까요?</h3>
+          <div className="flex flex-wrap gap-2">
+            {(["1인분", "2인분", "3~4인분"] as const).map((s) => {
+              const active = servings === s;
+              return (
+                <button
+                  key={s}
+                  onClick={() => setServings(s)}
+                  aria-pressed={active}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                    active
+                      ? "bg-primary text-primary-foreground shadow-glow"
+                      : "bg-secondary text-secondary-foreground hover:bg-accent"
+                  }`}
+                >
+                  {s}
                 </button>
               );
             })}

@@ -32,6 +32,7 @@ export const recommendRecipes = createServerFn({ method: "POST" })
         ingredients: z.array(z.string().min(1).max(40)).min(1).max(60),
         categories: z.array(z.string().min(1).max(20)).max(8).default(["전체"]),
         urgentIngredients: z.array(z.string().min(1).max(40)).max(60).default([]),
+        servings: z.enum(["1인분", "2인분", "3~4인분"]).default("1인분"),
       })
       .parse(d),
   )
@@ -52,7 +53,8 @@ export const recommendRecipes = createServerFn({ method: "POST" })
           "당신은 '냉장고 파먹기' 전문 한국인 셰프입니다. 사용자가 가진 재료를 최대한 활용한, 집에서 만들 수 있는 요리 3가지를 한국어로 추천하세요. 사용자가 원하는 요리 카테고리가 '전체'가 아니라면 해당 카테고리에 부합하는 요리만 추천하세요. categories에는 각 요리가 속하는 카테고리를 '한식, 중식, 일식, 양식, 국물/찌개, 간단/간식, 안주' 중에서 1~2개 골라 넣으세요. usedIngredients에는 보유 재료 중 실제로 쓰는 것만, extraIngredients에는 있으면 좋은 추가 재료를, extraTip에는 '치즈가 더 있으면 좋아요!' 같은 친근한 한 문장을 쓰세요. emoji에는 요리를 대표하는 음식 이모지 1개(예: 🍳, 🥘, 🍜)를 넣으세요. steps는 3~6개의 간단한 조리 단계입니다. " +
           TIMER_RULE +
           " " +
-          URGENT_RULE,
+          URGENT_RULE +
+          ` 모든 재료 계량과 조리 단계의 분량은 반드시 ${data.servings} 기준으로 조절해 안내하세요.`,
         messages: [
           {
             role: "user",
