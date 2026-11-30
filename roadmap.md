@@ -1,0 +1,23 @@
+# Roadmap
+
+- [x] Finish moving cook2 from GitHub (verify AI suggestions + shared recipes in browser)
+- [x] Expiring-soon tag on ingredients (D-1 ~ D-3) + AI prompt puts those ingredients first
+- [x] Full-screen cooking mode from recipe detail: one big step per screen, prev/next, timer for timed steps
+- [x] Move cook3 from GitHub into this project (code, shared-recipe table, AI suggestions verified)
+- [x] Login UI step 1: header guest status + login/signup popup (UI only, no real sign-in yet)
+- [x] Login step 2: guest data (ingredients, favorites, regulars) reliably kept in the browser across refresh/restart
+- [x] Login step 3: email/password sign-up (instant login), login, logout in the header popup
+- [x] Move cook4 from GitHub into this project (code, shared-recipe table, AI suggestions, email sign-up verified)
+- [x] Move cook5 from GitHub into this project (code, both data tables, AI suggestions, email sign-up)
+- [x] Login step 4: signed-in users' ingredients, favorites, my recipes saved in Cloud (sync across devices) + "bring guest data into my account?" popup on login — full test pass + bug check
+- [x] Move cook6 from GitHub into this project (code, both data tables, AI suggestions, email sign-up, guest import)
+- [~] Bring over real shared recipes, accounts and saved kitchen data from cook6 (skipped for now by user)
+- [x] Nickname (required) on sign-up saved to account, real verification email (no instant login), "email sent (check spam)" popup, login blocked until verified, header "👋 닉네임님" + click to edit nickname
+- [x] Cooking-complete savings report: 12,000 KRW per meal, localStorage persistence, summary banner
+- [x] Move cook7 from GitHub into this project (code, both data tables, email sign-up)
+- [~] Bring over real shared recipes and accounts from cook7 (needs export from user)
+- [x] Move cook1 from GitHub into this project (code, both data tables, example recipes; app loads)
+- [ ] Bring over real shared recipes and accounts from cook1 (needs export from user)
+- [x] Expiring-soon reminder banner at top with one-click recipe recommendation
+- [x] Move cook2 from GitHub into this project (code, both data tables, AI suggestions, email auth enabled, 39 tests pass)
+- [ ] Bring over real shared recipes and accounts from cook2 (needs export from user, or skip)

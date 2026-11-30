@@ -1,0 +1,65 @@
+[
+  {
+    "capability": "code",
+    "source": "github leedong2246-stack/cook2 (Lovable TanStack Start project)",
+    "outcome": "migrate src, tests, styles, AI gateway packages, roadmap, AGENTS.md rules",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "schema",
+    "source": "drizzle/migrations 0000_community_recipes.sql + 0001_user_kitchen_data.sql",
+    "outcome": "migrate to Lovable Cloud byte-for-byte (includes 6 seed community recipes and RPCs)",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "records",
+    "source": "seed community recipes in migration; real shared recipes and signed-in users' kitchen rows live in cook2's previous backend",
+    "outcome": "seeds migrate; existing production rows not in repo",
+    "status": "pending",
+    "next_action": "request CSV/JSON exports after preview if user wants existing records imported"
+  },
+  {
+    "capability": "auth identities",
+    "source": "email/password sign-up with verification email and nickname metadata",
+    "outcome": "migrate to Lovable Cloud Auth (email/password enabled)",
+    "status": "pending",
+    "next_action": "email auth enabled; existing user accounts need export for migration"
+  },
+  {
+    "capability": "authorization",
+    "source": "RLS policies on community_recipes (public read/insert) and user_* tables (owner-only auth.uid())",
+    "outcome": "migrate via SQL migrations",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "browser-local guest data",
+    "source": "localStorage (ingredients, urgent flags, favorites, regulars, liked IDs, nickname, savings)",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "ai recipe recommendation and photo ingredient extraction",
+    "source": "Lovable AI Gateway via LOVABLE_API_KEY in server functions",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "secrets",
+    "source": "LOVABLE_API_KEY (managed)",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": "none"
+  },
+  {
+    "capability": "verification",
+    "source": "-",
+    "outcome": "build OK, 39/39 vitest tests pass; browser verified: community seed recipes loaded from Cloud, AI recipe recommendation returned 3 recipes with 0 HTTP errors",
+    "status": "verified",
+    "next_action": "none"
+  }
+]
