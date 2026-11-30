@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clock, Gauge, Check, ShoppingBasket, Heart, BookOpen, Repeat } from "lucide-react";
+import { Clock, Gauge, Check, Heart, BookOpen, Repeat } from "lucide-react";
 import type { Recipe } from "@/lib/recipes.functions";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CookingModeButton } from "@/components/CookingMode";
@@ -91,10 +91,12 @@ export function RecipeCard({
                   href={`https://www.coupang.com/np/search?q=${encodeURIComponent(i)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  title={`${i} 쿠팡에서 장보기`}
                   aria-label={`${i} 쿠팡에서 검색`}
-                  className="inline-flex items-center gap-1 rounded-full bg-missing px-2.5 py-1 text-xs font-medium text-missing-foreground transition hover:opacity-80"
+                  className="inline-flex items-center gap-1 rounded-full bg-missing px-2.5 py-1 text-xs font-medium text-missing-foreground transition hover:opacity-85 hover:underline"
                 >
-                  <ShoppingBasket className="h-3 w-3" /> {i}
+                  <span>{i}</span>
+                  <span aria-hidden className="text-[11px] leading-none">🛒</span>
                 </a>
               ))}
             </div>
