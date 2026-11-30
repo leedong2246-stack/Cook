@@ -11,6 +11,7 @@ import { CommunitySection } from "@/components/CommunitySection";
 import { ShareDialog, type ShareDraft } from "@/components/ShareDialog";
 import { useCommunity } from "@/hooks/use-community";
 import { HeaderAuth } from "@/components/HeaderAuth";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { GuestImportDialog } from "@/components/GuestImportDialog";
 import { SavingsBanner } from "@/components/SavingsBanner";
 import { PhotoIngredientButton } from "@/components/PhotoIngredientButton";
@@ -118,7 +119,10 @@ function Index() {
             <h1 className="font-display text-2xl font-bold text-foreground">내 냉장고 속 요리사</h1>
             <p className="text-sm text-muted-foreground">냉장고 파먹기, 오늘은 뭘 만들어 볼까요?</p>
           </div>
-          <HeaderAuth />
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <HeaderAuth />
+          </div>
         </div>
       </header>
 
