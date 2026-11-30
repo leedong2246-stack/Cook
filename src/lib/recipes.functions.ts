@@ -33,6 +33,7 @@ export const recommendRecipes = createServerFn({ method: "POST" })
         categories: z.array(z.string().min(1).max(20)).max(8).default(["전체"]),
         urgentIngredients: z.array(z.string().min(1).max(40)).max(60).default([]),
         servings: z.enum(["1인분", "2인분", "3~4인분"]).default("1인분"),
+        excluded: z.array(z.string().min(1).max(40)).max(30).default([]),
       })
       .parse(d),
   )
@@ -54,7 +55,10 @@ export const recommendRecipes = createServerFn({ method: "POST" })
           TIMER_RULE +
           " " +
           URGENT_RULE +
-          ` 모든 재료 계량과 조리 단계의 분량은 반드시 ${data.servings} 기준으로 조절해 안내하세요.`,
+          ` 모든 재료 계량과 조리 단계의 분량은 반드시 ${data.servings} 기준으로 조절해 안내하세요.` +
+          (data.excluded.length
+            ? ` 다음 재료는 usedIngredients, extraIngredients, 조리 단계 어디에도 절대 사용하지 말고 완전히 제외하세요: ${data.excluded.join(", ")}.`
+            : ""),
         messages: [
           {
             role: "user",

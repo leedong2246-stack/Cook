@@ -64,6 +64,8 @@ function Index() {
   const { regulars, addRegular, removeRegular, hasRegular } = useRegulars();
   const [categories, setCategories] = useState<string[]>(["전체"]);
   const [servings, setServings] = useState<"1인분" | "2인분" | "3~4인분">("1인분");
+  const [excluded, setExcluded] = useState<string[]>([]);
+  const [excludeInput, setExcludeInput] = useState("");
 
   const toggleCategory = (c: string) => {
     setCategories((prev) => {
@@ -78,7 +80,7 @@ function Index() {
     setError(null);
     setRecipes([]);
     try {
-      const res = await recommend({ data: { ingredients: items, categories, urgentIngredients: urgent, servings } });
+      const res = await recommend({ data: { ingredients: items, categories, urgentIngredients: urgent, servings, excluded } });
       if (res.error) setError(res.error);
       setRecipes(prioritizeUrgent(res.recipes, urgent));
     } catch {
@@ -310,6 +312,36 @@ function Index() {
               );
             })}
           </div>
+        <h3 className="mb-3 mt-6 text-base font-semibold text-card-foreground">🚫 제외할 재료</h3>
+          <input
+            value={excludeInput}
+            onChange={(e) => setExcludeInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+              e.preventDefault();
+              const v = excludeInput.trim().slice(0, 40);
+              if (v && !excluded.includes(v) && excluded.length < 30) setExcluded((p) => [...p, v]);
+              setExcludeInput("");
+            }}
+            placeholder="예: 오이, 땅콩 (입력 후 Enter)"
+            aria-label="제외할 재료"
+            className="w-full rounded-2xl border border-input bg-background px-4 py-2.5 text-sm outline-hidden focus:border-primary"
+          />
+          {excluded.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {excluded.map((x) => (
+                <button
+                  key={x}
+                  type="button"
+                  onClick={() => setExcluded((p) => p.filter((y) => y !== x))}
+                  aria-label={`${x} 제외 해제`}
+                  className="inline-flex items-center gap-1 rounded-full bg-red-500 px-3 py-1 text-xs font-medium text-white transition hover:bg-red-600"
+                >
+                  {x} ×
+                </button>
+              ))}
+            </div>
+          )}
         </section>
 
         <button
