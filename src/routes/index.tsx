@@ -15,6 +15,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { GuestImportDialog } from "@/components/GuestImportDialog";
 import { SavingsBanner } from "@/components/SavingsBanner";
 import { PhotoIngredientButton } from "@/components/PhotoIngredientButton";
+import { SnsCaptureSection } from "@/components/SnsCaptureSection";
 import type { RegularDish } from "@/hooks/use-regulars";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { toast } from "sonner";
@@ -152,13 +153,18 @@ function Index() {
 
       <TabsPrimitive.Root value={tab} onValueChange={setTab}>
       <div className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur">
-        <TabsPrimitive.List aria-label="메뉴" className="mx-auto flex max-w-5xl gap-2 px-6 py-3">
+        <TabsPrimitive.List aria-label="메뉴" className="mx-auto flex max-w-5xl flex-wrap gap-2 px-6 py-3">
           <TabsPrimitive.Trigger value="fridge" className={TAB_TRIGGER}>🍳 내 냉장고 추천</TabsPrimitive.Trigger>
           <TabsPrimitive.Trigger value="community" className={TAB_TRIGGER}>👥 모두의 꿀조합 레시피</TabsPrimitive.Trigger>
+          <TabsPrimitive.Trigger value="sns" className={TAB_TRIGGER}>📸 SNS 요리 캡처 분석</TabsPrimitive.Trigger>
         </TabsPrimitive.List>
       </div>
 
       <main className="mx-auto max-w-5xl px-6 py-10">
+        <TabsPrimitive.Content value="sns" className="outline-none">
+          <SnsCaptureSection />
+        </TabsPrimitive.Content>
+
         <TabsPrimitive.Content value="community" className="outline-none">
           <CommunitySection
             recipes={community.recipes}
