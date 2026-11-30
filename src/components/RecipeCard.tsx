@@ -5,6 +5,37 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { CookingModeButton } from "@/components/CookingMode";
 import { CookingCompleteButton } from "@/components/CookingCompleteButton";
 import { urgentUsed } from "@/lib/recipe-prompt";
+import { toast } from "sonner";
+
+async function shareRecipe(name: string) {
+  const url = window.location.href;
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: name, text: name, url });
+    } catch {
+      /* user cancelled */
+    }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(`${name}\n${url}`);
+    toast.success("📋 복사되었습니다!");
+  } catch {
+    toast.error("복사하지 못했어요");
+  }
+}
+
+function ShareRecipeButton({ name }: { name: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => shareRecipe(name)}
+      className="inline-flex items-center justify-center gap-2 rounded-2xl border border-border bg-card py-2.5 text-sm font-medium text-card-foreground transition hover:border-primary hover:text-primary"
+    >
+      📤 공유
+    </button>
+  );
+}
 
 export function RecipeCard({
   recipe,
@@ -120,6 +151,7 @@ export function RecipeCard({
             <Repeat className="h-4 w-4" /> {regular ? "단골 요리에 등록됨" : "자주 해먹는 요리로 등록"}
           </button>
         )}
+        <ShareRecipeButton name={recipe.name} />
         {onShare && (
           <button
             onClick={onShare}
@@ -155,6 +187,7 @@ export function RecipeCard({
           </ol>
           <CookingModeButton title={recipe.name} emoji={recipe.emoji || "🍽️"} steps={recipe.steps} />
           <CookingCompleteButton />
+          <ShareRecipeButton name={recipe.name} />
         </DialogContent>
       </Dialog>
     </article>
